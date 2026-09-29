@@ -1,9 +1,25 @@
 # Changelog
 
-This project is built as an explicit version-incremental prototype: each
-stage is a small, working, tested slice rather than one big-bang commit.
+Notable changes by version.
 
 ## [Unreleased]
+
+## [0.8.0] -- stale_retry check
+- `checks/stale_retry.py`: flags a tool call that failed with the exact
+  same arguments two or more times in a row -- a real gap duplicate_calls'
+  own design leaves open (it only counts repeats after a *success* as
+  waste, deliberately treating a post-error repeat as a legitimate retry)
+  and that loop_thrash often misses too (its default threshold of 4 is
+  tuned for thrashing across varying arguments, not a tight 2-3 call
+  identical-failure loop). The first failure is never counted as waste --
+  only the identical attempts that follow it, once the "maybe it's
+  transient" benefit of the doubt has already been used up once.
+- 6 new tests (clean trace, single failure not flagged, second identical
+  failure flagged, eventual success doesn't retroactively clear the
+  finding, severity escalation past 2x the threshold, different-args
+  failures not conflated). 121 total, all passing.
+- Wired into `analyze`'s `run_checks()` alongside duplicate_calls and
+  loop_thrash.
 
 ## [0.7.0] -- Finding-suppression policy
 - `policy.py`: `PolicyRule`/`Policy`, ported from the same real gap
@@ -101,7 +117,7 @@ stage is a small, working, tested slice rather than one big-bang commit.
   and two CLI tests for graceful degradation (missing API key, unsupported
   provider name).
 
-71 tests total (was 57). Same honest handling as mcpaudit's --dynamic
+71 tests total (was 57). Same handling as mcpaudit's --dynamic
 check: this is the one piece of loopcheck that needs a live model and
 network access, and it's fully isolated behind the Judge Protocol so
 everything else stays free and deterministic.
@@ -186,9 +202,6 @@ turn.
   end-to-end CLI invocation via `typer.testing.CliRunner` against the real
   sample files.
 
-Motivation: every agent-observability tool right now (LangSmith, Braintrust,
-Phoenix, Langfuse, DeepEval, MLflow) assumes a production agent with
-instrumentation already wired in; the closest existing analog (`redundo`)
-still requires OpenTelemetry traces. Nothing targets the "I have a
-hand-rolled loop and a JSON trace, tell me if it wasted money" case with
-zero setup -- and nothing looks past exact duplicates at thrashing.
+Motivation: existing agent-observability tools assume a production agent with
+instrumentation already wired in. This covers the case of a hand-rolled loop and a
+JSON trace, with no setup, and looks past exact duplicates at thrashing.
