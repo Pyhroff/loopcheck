@@ -4,6 +4,7 @@ import json
 
 from typer.testing import CliRunner
 
+from loopcheck import __version__
 from loopcheck.cli import app
 
 runner = CliRunner()
@@ -55,7 +56,7 @@ def test_missing_trace_file_exits_2():
 def test_version_flag():
     result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
-    assert "0.8.0" in result.stdout
+    assert __version__ in result.stdout
 
 
 def test_judge_flag_without_api_key_skips_gracefully(monkeypatch):

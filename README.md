@@ -1,8 +1,8 @@
 # loopcheck
 
 [![CI](https://github.com/Pyhroff/loopcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/Pyhroff/loopcheck/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://github.com/Pyhroff/loopcheck/blob/master/pyproject.toml)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/Pyhroff/loopcheck/blob/master/LICENSE)
 
 **Zero-instrumentation waste auditor for hand-rolled AI agent loops.**
 
@@ -21,11 +21,11 @@ It is the **behavior module inside [aisec-suite](https://github.com/Pyhroff/aise
 
 ## Install
 
-Not published on PyPI; install from source:
-
 ```bash
-pip install "git+https://github.com/Pyhroff/loopcheck.git"
+pip install loopcheck
 ```
+
+Or the latest source: `pip install "git+https://github.com/Pyhroff/loopcheck.git"`.
 
 ## Core capabilities
 
